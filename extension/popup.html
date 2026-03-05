@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 13px;
+      color: #00d4ff;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .section {
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 10px;
+      color: #555577;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #1a1a2e;
+      font-size: 13px;
+    }
+    .stat-label { color: #7777aa; }
+    .stat-value { font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .stat-value.good { color: #00ff88; }
+    .stat-value.warn { color: #ffaa00; }
+    .stat-value.bad { color: #ff4455; }
+
+    /* RAM bar */
+    .ram-bar-container {
+      height: 6px;
+      border-radius: 3px;
+      background: #1a1a2e;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .ram-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s ease, background 0.5s ease;
+    }
+
+    /* Lifecycle bar */
+    .lifecycle-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #1a1a2e;
+      margin: 8px 0;
+    }
+    .lifecycle-bar > div {
+      transition: flex 0.5s ease;
+    }
+    .lifecycle-bar .active { background: #00ff88; }
+    .lifecycle-bar .warm { background: #ffaa00; }
+    .lifecycle-bar .cold { background: #4488ff; }
+    .lifecycle-bar .trimmed { background: #8844ff; }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #7777aa;
+    }
+    .legend .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.active { background: #00ff88; }
+    .dot.warm { background: #ffaa00; }
+    .dot.cold { background: #4488ff; }
+    .dot.trimmed { background: #8844ff; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #1a1a2e;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .status-dot.on { background: #00ff88; }
+    .status-dot.off { background: #ff4455; }
+    .alltime { color: #555577; }
+  </style>
+</head>
+<body>
+  <h1>NeuroTab OS</h1>
+
+  <div class="section">
+    <div class="section-title">Memory</div>
+    <div class="stat-row">
+      <span class="stat-label">System RAM</span>
+      <span class="stat-value" id="sysRam">--</span>
+    </div>
+    <div class="ram-bar-container"><div class="ram-bar-fill" id="ramBar"></div></div>
+    <div class="stat-row">
+      <span class="stat-label">Browser</span>
+      <span class="stat-value" id="browserMem">--</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Optimization</div>
+    <div class="stat-row">
+      <span class="stat-label">Tracked Tabs</span>
+      <span class="stat-value" id="tabCount">--</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Session Saved</span>
+      <span class="stat-value good" id="saved">--</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Trim Ops</span>
+      <span class="stat-value" id="trims">--</span>
+    </div>
+    <div class="stat-row" id="thrashRow" style="display:none">
+      <span class="stat-label">Anti-thrash Protected</span>
+      <span class="stat-value warn" id="thrash">--</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Tab Lifecycle</div>
+    <div class="lifecycle-bar" id="lifecycleBar"></div>
+    <div class="legend">
+      <span><div class="dot active"></div>Active</span>
+      <span><div class="dot warm"></div>Warm</span>
+      <span><div class="dot cold"></div>Cold</span>
+      <span><div class="dot trimmed"></div>Trimmed</span>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div>
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+    <span class="alltime" id="alltime"></span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "total_trims": 1994,
+  "total_bytes_saved": 72787509248,
+  "sessions": 1,
+  "total_runtime_sec": 1408.2601745128632,
+  "first_run": 1772738270.192997,
+  "last_run": 1772739678.4531715,
+  "peak_renderers": 61,
+  "peak_browser_memory": 2812235776
+}
